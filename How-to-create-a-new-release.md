@@ -1,5 +1,3 @@
-# How to create a new release
-
 Creating a new release consists of the following steps:
 
 1. [Preparing release branch](#preparing-the-release-branch)
