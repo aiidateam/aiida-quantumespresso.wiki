@@ -88,46 +88,64 @@ Now that the release branch is ready, merge it into master via a pull request.
 Commit the changes in your local `release/3.3.0` branch with the message ``Release `v3.3.0` ``
 Make sure the remote `release/3.3.0` branch is up to date by pushing the local changes, then go to Github and create a pull request to the `master` branch of the official repository named `Release v3.3.0`.
 
-After the pull request has been approved and merged, pull the changes into your local `master` branch, tag the final merge commit and push it to the remote:
+After the pull request has been approved, merge the PR using the "Merge pull request".
+
+> Do not use the "Squash and Merge" or "Rebase and Merge" options! The former will squash all the commits into one merge commit, and the latter will create new commit SHAs. For more information on these options, look [here](https://docs.github.com/en/github/administering-a-repository/about-merge-methods-on-github).
+
+Once this is complete, pull the changes into your local `master` branch, tag the final merge commit and push it to the remote:
 
     git pull origin master
-    git tag -a v3.3.0 -m 'v3.3.0'
-    git push --tags origin master
+    git tag -a v3.3.0 -m 'Release `v3.3.0`'
+    git push --tags
 
 If you accidentally tagged the wrong commit, you can delete the local and remote tags using the following commands.
 
     git tag -d v3.3.0
-    git push --delete origin v3.3.0
+    git push origin --delete v3.3.0
+
+With the release tag created, the new release can be built and uploaded to the package repository.
+However, let's first merge the `master` branch back into `develop`.
 
 ### Merge master back into develop
 
-We now need to merge `master` back into `develop` to add the release commit there. If there are no commits in `develop` that are not in `master`, as is usually the case for major/minor releases, you can simply open a PR from `master` into `develop` on GitHub.
+Now we'll merge `master` back into `develop` to add the release and merge commits there.
 
-However, for releases where you have cherry-picked commits, **do not do this directly through a pull request from master to develop**. Instead, create a new temporary branch from `master`, into which you merge `develop` and then create a pull request from this new branch back into `develop`.
+#### Major or Minor release
+
+If there are no commits in `develop` that are not in `master`, as is usually the case for major/minor releases, you can simply fast-forward your local `develop` branch to master:
+
+    git checkout develop
+    git merge master
+    git push origin
+
+#### Patch release
+
+For releases where you have cherry-picked commits, **do not merge master directly into develop**. Instead, create a new temporary branch from `master`, into which you merge `develop` and then create a pull request from this new branch back into `develop`.
 
     git checkout master
     git checkout -b merge_v3.2.2_into_develop
     git pull origin develop
     git push origin merge_v3.2.2_into_develop
 
-After this, create a pull request from the newly created branch into `develop`. When the pull request is merged delete the release and the merging branch.
-
-With the release tag created, the new release can be built and uploaded to the package repository.
+After this, create a pull request from the newly created branch into `develop`. When the pull request is merged delete the merging branch.
 
 ## PyPI deployment
 
-To ensure we build from a clean repository, clone a new copy of the repository and checkout the latest release
+The final step is to deploy the new release to PyPI to 
+To ensure we build from a clean repository, clone a new copy of the repository and checkout the latest release:
 
-    git clone git@github.com:aiidateam/aiida_quantumespresso release
-    cd release
+    git clone https://github.com/aiidateam/aiida-quantumespresso.git
+    cd aiida_quantumespresso
     git checkout tags/v3.3.0 -b v3.3.0
 
-Create a new virtual environment to run the build in. For example if you use the `virtualenvwrapper` package:
+It's best to keep a separate `release` folder where you clone the repos that you maintain.
+Next, create a new virtual environment to run the build in.
+For example if you use the `virtualenvwrapper` package:
 
-    mkvirtualenv release
-    pip install --upgrade twine wheel  # need `wheel >= 0.31` and `twine >= 1.11.0`
+    mkvirtualenv aiida-release
+    pip install --upgrade twine wheel
 
-Double check that the directory is clean, i.e. by using the following alias, set up in your `.bashrc`:
+Double check that the directory is clean, e.g. by using the following alias, set up in your `.bashrc`:
 
     alias dclean='find . \( -name "*pyc" -o -name "*.egg-info" -o -name .eggs -o -name build -o -name dist \) -exec rm -rf {} +'
 
