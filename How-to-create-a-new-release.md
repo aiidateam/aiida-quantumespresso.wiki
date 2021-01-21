@@ -49,7 +49,7 @@ If `develop` contains changes that cannot be included in the release, you'll nee
 
 Once you've prepared the release branch locally, push it to Github. For our major/minor release example:
 
-    git push origin release_v3.3.0
+    git push origin release/3.3.0
 
 ### Updating the change log
 
@@ -76,16 +76,19 @@ Finally, update the source code version in the following files by hand:
 - `aiida_quantumespresso/__init__.py` 
 - `setup.json`
 
+Also check the compatibility matrix to see if any changes have to be made.
+
 Commit and push -- your branch is now ready to be released!
 
 ## Merging
 
 ### Merge release branch into master
-Now that the release branch is ready, merge it back into master via a pull request:
-Make sure the `release/3.3.0` branch in your fork is up to date, go to Github and create a pull request to the `master` branch of the official repository named `Release v3.3.0`
-(Note: you can also create the PR from the `release/3.3.0` branch of the official repository, if you have access to it).
 
-After the pull request has been approved and merged, pull the changes into your local master branch, tag the final merge commit and push it to the remote:
+Now that the release branch is ready, merge it into master via a pull request.
+Commit the changes in your local `release/3.3.0` branch with the message ``Release `v3.3.0` ``
+Make sure the remote `release/3.3.0` branch is up to date by pushing the local changes, then go to Github and create a pull request to the `master` branch of the official repository named `Release v3.3.0`.
+
+After the pull request has been approved and merged, pull the changes into your local `master` branch, tag the final merge commit and push it to the remote:
 
     git pull origin master
     git tag -a v3.3.0 -m 'v3.3.0'
@@ -98,12 +101,14 @@ If you accidentally tagged the wrong commit, you can delete the local and remote
 
 ### Merge master back into develop
 
-We now need to merge `master` back into `develop`, however, **do not do this directly through a pull request from master to develop**. This is because there is a branch protection on develop that prevents pull requests from branches which are not up to date (this would mean that you would first have to merge `develop` into `master`). Instead, create a new temporary branch from `master`, into which you merge `develop` and then create a pull request from this new branch back into `develop`.
+We now need to merge `master` back into `develop` to add the release commit there. If there are no commits in `develop` that are not in `master`, as is usually the case for major/minor releases, you can simply open a PR from `master` into `develop` on GitHub.
+
+However, for releases where you have cherry-picked commits, **do not do this directly through a pull request from master to develop**. Instead, create a new temporary branch from `master`, into which you merge `develop` and then create a pull request from this new branch back into `develop`.
 
     git checkout master
-    git checkout -b merge_v3.3.0_into_develop
+    git checkout -b merge_v3.2.2_into_develop
     git pull origin develop
-    git push origin merge_v3.3.0_into_develop
+    git push origin merge_v3.2.2_into_develop
 
 After this, create a pull request from the newly created branch into `develop`. When the pull request is merged delete the release and the merging branch.
 
@@ -128,7 +133,7 @@ Double check that the directory is clean, i.e. by using the following alias, set
 
 Then, create the build and upload it:
 
-    python setup.py sdist bdist_wheel --universal
+    python setup.py sdist bdist_wheel
     twine upload dist/*
 
 Verify that the release build was successfully uploaded by installing it in a fresh virtual environment:
