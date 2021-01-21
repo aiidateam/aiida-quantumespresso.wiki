@@ -149,12 +149,32 @@ Double check that the directory is clean, e.g. by using the following alias, set
 
     alias dclean='find . \( -name "*pyc" -o -name "*.egg-info" -o -name .eggs -o -name build -o -name dist \) -exec rm -rf {} +'
 
-Then, create the build and upload it:
+Then, create the build:
 
     python setup.py sdist bdist_wheel
-    twine upload dist/*
 
-Verify that the release build was successfully uploaded by installing it in a fresh virtual environment:
+Now your build is ready to be uploaded to PyPI! However, **any release uploaded to PyPI cannot simply be replaced**.
+It is therefore advisable to first test the build by installing it in a fresh environment:
 
     mkvirtualenv test_release
+    pip install dist/aiida_quantumespresso-3.3.0.tar.gz
+
+In this environment, you can quickly test some of the new features of the release, to make sure e.g. no files were missing from the build due to an incorrect `MANIFEST.in`.
+As an extra precaution, you can also first upload your build to [TestPyPI](https://packaging.python.org/guides/using-testpypi/):
+
+    twine upload --repository testpypi dist/*
+
+The release build can then be tested by installing it from the TestPyPI repository:
+
+    pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple aiida-quantumespresso
+
+Finally, if you are convinced that the release build is working, you can upload it to the PyPI:
+
+    twine upload dist/*
+
+Once again you can verify that the release build was successfully uploaded by installing it in a fresh virtual environment:
+
+    mkvirtualenv test_pypi_release
     pip install aiida-quantumespresso
+
+> Note: Once you are comfortable with releasing to the PyPI, you probably don't have to perform quite as many checks. But for a first release it's probably better to be safe than sorry. Should you notice that there is an issue with the build after you've uploaded it to the PyPI, **do not delete the release**. It's better to quickly do a patch release instead, see [this explanation](https://pydist.com/blog/never-delete-a-release).
