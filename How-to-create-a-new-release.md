@@ -26,16 +26,6 @@ We use [semantic versioning](https://semver.org/), i.e. version labels have the 
 
 We use the [gitflow](http://nvie.com/posts/a-successful-git-branching-model/) branching model. In short: since the last release, new features and bug fixes will have been merged into the `develop` branch through pull requests.
 
-#### Patch release
-
-Branch off the new release branch from the latest release tag.
-
-    git checkout tags/v3.2.1 -b release/3.2.2
-
-If `develop` holds bug fixes that need to go in this patch release, we need to cherry pick the corresponding pull requests and apply them to the release branch.  For each PR you want to add to the release, find the corresponding commit hash and add it to the release branch:
-
-    git cherry-pick <commit-hash>
-
 #### Major or minor release
 
 For major and minor releases, we assume that all the changes in the current `develop` branch have to be included in the release. As such, branch off the new release branch directly from `develop`:
@@ -43,7 +33,19 @@ For major and minor releases, we assume that all the changes in the current `dev
     git fetch origin  # just making sure we are up to date
     git checkout origin/develop -b release/3.3.0
 
-If `develop` contains changes that cannot be included in the release, you'll need to take a different approach. One option is to follow the approach outlined above for the patch release, i.e. cherry-picking individual commits.
+If `develop` contains changes that cannot be included in the release, you'll need to take a different approach. One option is to follow the approach outlined below for the patch release, i.e. cherry-picking individual commits.
+
+#### Patch release
+
+If all of the changes in the current `develop` branch have to be included in the next release, simply follow the same steps as above.
+
+If not, branch off the new release branch from the latest release tag.
+
+    git checkout tags/v3.2.1 -b release/3.2.2
+
+Since `develop` holds bug fixes that need to go in this patch release, we need to cherry pick the corresponding pull requests and apply them to the release branch.  For each PR you want to add to the release, find the corresponding commit hash and add it to the release branch:
+
+    git cherry-pick <commit-hash>
 
 ### Pushing the release branch to Github
 
@@ -55,9 +57,6 @@ Once you've prepared the release branch locally, push it to Github. For our majo
 
 Go through the pull requests and update the `CHANGELOG.md` file with all significant changes made.
 
-#### Patch release
-Check pull requests merged into the release branch (filter by `is:pr base:release/v3.2.2`)
-
 #### Major or Minor release
 Check pull requests merged into `develop`, since the release branch of the last release was branched off:
 
@@ -68,6 +67,9 @@ If a pull request introduces or changes functionality, it should be documented.
 If the documentation is missing, ask the author of the pull request to provide it.
 
 Note: This can take time, but it's a straightforward task, where you can easily ask for help from others.
+
+#### Patch release
+Check pull requests merged into the release branch (filter by `is:pr base:release/v3.2.2`)
 
 ### Update the version number
 
@@ -90,7 +92,7 @@ Make sure the remote `release/3.3.0` branch is up to date by pushing the local c
 
 After the pull request has been approved, merge the PR using the "Merge pull request".
 
-> Do not use the "Squash and Merge" or "Rebase and Merge" options! The former will squash all the commits into one merge commit, and the latter will create new commit SHAs. For more information on these options, look [here](https://docs.github.com/en/github/administering-a-repository/about-merge-methods-on-github).
+**IMPORTANT:** Do not use the "Squash and Merge" or "Rebase and Merge" options! The former will squash all the commits into one merge commit, and the latter will create new commit SHAs. For more information on these options, look [here](https://docs.github.com/en/github/administering-a-repository/about-merge-methods-on-github).
 
 Once this is complete, pull the changes into your local `master` branch, tag the final merge commit and push it to the remote:
 
