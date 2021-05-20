@@ -137,7 +137,7 @@ The final step is to deploy the new release to PyPI to
 To ensure we build from a clean repository, clone a new copy of the repository and checkout the latest release:
 
     git clone https://github.com/aiidateam/aiida-quantumespresso.git
-    cd aiida_quantumespresso
+    cd aiida-quantumespresso
     git checkout tags/v3.3.0 -b v3.3.0
 
 It's best to keep a separate `release` folder where you clone the repos that you maintain.
