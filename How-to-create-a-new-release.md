@@ -179,4 +179,4 @@ Once again you can verify that the release build was successfully uploaded by in
     mkvirtualenv test_pypi_release
     pip install aiida-quantumespresso
 
-> Note: Once you are comfortable with releasing to the PyPI, you probably don't have to perform quite as many checks. But for a first release it's probably better to be safe than sorry. Should you notice that there is an issue with the build after you've uploaded it to the PyPI, **do not delete the release**. It's better to quickly do a patch release instead, see [this explanation](https://pydist.com/blog/never-delete-a-release).
+> Note: Once you are comfortable with releasing to the PyPI, you probably don't have to perform quite as many checks. But for a first release it's probably better to be safe than sorry. Should you notice that there is an issue with the build after you've uploaded it to the PyPI, **do not delete the release**. It's better to quickly do a patch release instead, see for example [this explanation](https://doughellmann.com/posts/so-youve-released-a-broken-package-to-pypi-what-do-you-do-now/).
