@@ -33,7 +33,7 @@ For most releases, we assume that all the changes in the current `develop` branc
 
 If `develop` contains changes that cannot be included in the release, you'll need to take a different approach. One option is to follow the approach outlined below, i.e. cherry-picking individual commits.
 
-### Updating the changelog, version and compatibilties
+### Updating the changelog, version and compatibilities
 
 Go through the pull requests and update the `CHANGELOG.md` file with all significant changes made.
 Check pull requests merged into `develop`, since the release branch of the last release was branched off:
@@ -48,7 +48,7 @@ If the documentation is missing, ask the author of the pull request to provide i
 
 Finally, update the source code version in the following file by hand:
 
-- `aiida_quantumespresso/__init__.py` 
+- `src/aiida_quantumespresso/__init__.py` 
 
 Also check the compatibility matrix in `README.md` to see if any changes have to be made.
 
