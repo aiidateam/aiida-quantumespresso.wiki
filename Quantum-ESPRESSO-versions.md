@@ -7,8 +7,8 @@ These can be found at:
 
 https://github.com/QEF/qeschemas
 
-Adding support for a new Quantum ESPRESSO version typically only requires that you add the new `.xsd` schema to the [`parsers/parse_xml/schemas` folder](https://github.com/aiidateam/aiida-quantumespresso/tree/develop/aiida_quantumespresso/parsers/parse_xml).
-To test the new schema, run the `pw.x` code of the Quantum ESPRESSO release for a minimal example and add the `aiida.out` and `data-file-schema.xml` files to the [`tests/parsers/fixtures/pw` folder](https://github.com/aiidateam/aiida-quantumespresso/tree/develop/tests/parsers/fixtures/pw), in a new folder called `default_xml_<schema_date>`.
+Adding support for a new Quantum ESPRESSO version typically only requires that you add the new `.xsd` schema to the [`parsers/parse_xml/schemas` folder](https://github.com/aiidateam/aiida-quantumespresso/tree/main/src/aiida_quantumespresso/parsers/parse_xml/schemas).
+To test the new schema, run the `pw.x` code of the Quantum ESPRESSO release for a minimal example and add the `aiida.out` and `data-file-schema.xml` files to the [`tests/parsers/fixtures/pw` folder](https://github.com/aiidateam/aiida-quantumespresso/tree/main/tests/parsers/fixtures/pw), in a new folder called `default_xml_<schema_date>`.
 
 ### Dropping support
 
