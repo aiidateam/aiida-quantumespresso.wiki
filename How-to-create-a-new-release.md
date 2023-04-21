@@ -24,22 +24,20 @@ We use [semantic versioning](https://semver.org/), i.e. version labels have the 
 
 ### Creating the release branch
 
-We use the [gitflow](http://nvie.com/posts/a-successful-git-branching-model/) branching model. In short: since the last release, new features and bug fixes will have been merged into the `develop` branch through pull requests.
+We use the [GitHub Flow](https://www.flagship.io/git-branching-strategies/) branching model. In short: new features, bug fixes, etc are added by opening a pull request to `main`, and the `main` branch is tagged after doing a pull request that updates the `CHANGELOG.md`. Doing so will trigger an automated deployment to PyPI.
 
-For most releases, we assume that all the changes in the current `develop` branch have to be included in the release. As such, branch off the new release branch directly from `develop`:
+For most releases, we assume that all the changes in the current `main` branch have to be included in the release. As such, branch off the new release branch directly from `main`:
 
-    git fetch origin  # just making sure we are up to date
-    git checkout origin/develop -b release/3.3.0
+    git fetch --all --prune
+    git checkout origin/main -b release/3.3.0
 
-If `develop` contains changes that cannot be included in the release, you'll need to take a different approach. One option is to follow the approach outlined below, i.e. cherry-picking individual commits.
-
-### Updating the changelog, version and compatibilities
+### Updating the `CHANGELOG.md`, version and compatibilities
 
 Go through the pull requests and update the `CHANGELOG.md` file with all significant changes made.
-Check pull requests merged into `develop`, since the release branch of the last release was branched off:
+Check pull requests merged into `main`, since the release branch of the last release was branched off:
 
   1. Find out the time of the last release: `git show v3.2.1`
-  1. Use date to filter pull requests: `is:pr merged:>2020-10-21 base:develop`
+  1. Use date to filter pull requests: `is:pr merged:>2020-10-21 base:main`
 
 If a pull request introduces or changes functionality, it should be documented.
 If the documentation is missing, ask the author of the pull request to provide it.
