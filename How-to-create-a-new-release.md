@@ -33,24 +33,33 @@ For most releases, we assume that all the changes in the current `main` branch h
 
 ### Updating the `CHANGELOG.md`, version and compatibilities
 
-Go through the pull requests and update the `CHANGELOG.md` file with all significant changes made.
-Check pull requests merged into `main`, since the release branch of the last release was branched off:
-
-  1. Find out the time of the last release: `git show v3.2.1`
-  1. Use date to filter pull requests: `is:pr merged:>2020-10-21 base:main`
-
-If a pull request introduces or changes functionality, it should be documented.
-If the documentation is missing, ask the author of the pull request to provide it.
-
-**Note**: This can take time, but it's a straightforward task, where you can easily ask for help from others.
-
-Finally, update the source code version in the following file by hand:
+The next step is to update the `CHANGELOG.md` with all the changes made since the last release.
+First, update the source code version in the following file by hand:
 
 - `src/aiida_quantumespresso/__init__.py` 
 
-Also check the compatibility matrix in `README.md` to see if any changes have to be made.
+Then, run the `update_changelog.py` script:
 
-Once you've prepared the release branch locally, commit with the message `Release `v3.3.0` and push it to Github. For our major/minor release example:
+```console
+❯ python .github/workflows/update_changelog.py
+```
+
+This will automatically add:
+
+1. The header for the new release and the sub-headers in which the commits should be sorted.
+2. The list of commits since the previous release, with links to them.
+
+Sort the commit items into the correct subsection of the change log.
+Ideally, the main changes or new features are also described at the top of the change log message, providing code snippets where it's useful.
+
+Some final checks you should perform:
+
+* If a certain commit introduces or changes functionality, it should be documented.
+  If the documentation was not introduced during review (which should always be requested), ask the author of the changes to provide it.
+
+* Also check the compatibility matrix in `README.md` to see if any changes have to be made.
+
+Once you've prepared the release branch locally, commit with the message 'Release `v3.3.0`' and push it to Github. For our major/minor release example:
 
     git commit -am 'Release `v3.3.0`'
     git push origin release/3.3.0
@@ -88,4 +97,3 @@ Once you're confident that the tag and `master` branch are in good shape, push b
     git push origin main --tags
 
 With the release tag created, the new release is automatically built and published on PyPI!
-
