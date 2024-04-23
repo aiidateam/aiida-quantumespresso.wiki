@@ -57,7 +57,7 @@ Some final checks you should perform:
 * If a certain commit introduces or changes functionality, it should be documented.
   If the documentation was not introduced during review (which should always be requested), ask the author of the changes to provide it.
 
-* Also check the compatibility matrix in `README.md` to see if any changes have to be made.
+* Also check the [compatibility matrix in `README.md`](https://github.com/aiidateam/aiida-quantumespresso?tab=readme-ov-file#compatibility-matrix) to see if any changes have to be made.
 
 Once you've prepared the release branch locally, commit with the message 'Release `v3.3.0`' and push it to Github. For our major/minor release example:
 
