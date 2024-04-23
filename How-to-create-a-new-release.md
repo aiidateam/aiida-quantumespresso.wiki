@@ -41,7 +41,7 @@ First, update the source code version in the following file by hand:
 Then, run the `update_changelog.py` script:
 
 ```console
-❯ python .github/workflows/update_changelog.py
+python .github/workflows/update_changelog.py
 ```
 
 This will automatically add:
