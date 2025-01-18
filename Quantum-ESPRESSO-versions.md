@@ -7,8 +7,13 @@ These can be found at:
 
 https://github.com/QEF/qeschemas
 
-Adding support for a new Quantum ESPRESSO version typically only requires that you add the new `.xsd` schema to the [`parsers/parse_xml/schemas` folder](https://github.com/aiidateam/aiida-quantumespresso/tree/main/src/aiida_quantumespresso/parsers/parse_xml/schemas).
-To test the new schema, run the `pw.x` code of the Quantum ESPRESSO release for a minimal example and add the `aiida.out` and `data-file-schema.xml` files to the [`tests/parsers/fixtures/pw` folder](https://github.com/aiidateam/aiida-quantumespresso/tree/main/tests/parsers/fixtures/pw), in a new folder called `default_xml_<schema_date>`.
+To add support for a new Quantum ESPRESSO version, execute the following steps:
+
+1. Add the new `.xsd` schema to the [`parsers/parse_xml/schemas` folder](https://github.com/aiidateam/aiida-quantumespresso/tree/main/src/aiida_quantumespresso/parsers/parse_xml/schemas).
+2. Run the `pw.x` code of the Quantum ESPRESSO version you want to support for a minimal examplem make sure the exit code is zero and that there are no reports in the logs regarding XML validation issues etc.
+3. Add the `aiida.out` and `data-file-schema.xml` files to the [`tests/parsers/fixtures/pw` folder](https://github.com/aiidateam/aiida-quantumespresso/tree/main/tests/parsers/fixtures/pw), in a new folder called `default_xml_<schema_date>`.
+4. Add a line with the schema version/date to the `xml_format` parameter in the `pytest.mark.parametrize` decorator of the `test_pw_default_xml` test of the [`pw.x` test suite](https://github.com/aiidateam/aiida-quantumespresso/blob/main/tests/parsers/test_pw.py) and run the test. Note that even if the test is correctly set up, the first run might still fail because the [`data_regression` fixture](https://pytest-regressions.readthedocs.io/en/latest/overview.html) needs to create the YAML file that it needs to compare future parsing results with.
+5. Update the [compatibility matrix](https://github.com/aiidateam/aiida-quantumespresso?tab=readme-ov-file#compatibility-matrix) to indicate the Quantum ESPRESSO support.
 
 ### Dropping support
 
