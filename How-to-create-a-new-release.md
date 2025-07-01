@@ -92,7 +92,7 @@ If you accidentally tagged the wrong commit, you can delete the local tag using 
 
     git tag -d v3.3.0
 
-Once you're confident that the tag and `master` branch are in good shape, push both to the remote:
+Once you're confident that the tag and `main` branch are in good shape, push both to the remote:
 
     git push origin main --tags
 
